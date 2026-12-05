@@ -13,7 +13,6 @@ FedTRAP is a server-side aggregation rule for prototype-based federated learning
 | `tables.py` | Prints the paper's result tables (mean ± std over seeds) from the run files |
 | `figures.py` | Draws the paper's result figures into `figures/` |
 | `analysis.py` | Loads the run files into a table; used by `tables.py` and `figures.py` |
-| `results.zip` | The JSON file of every run reported in the paper, plus the design pilots (975 runs) |
 
 ## Installation
 
@@ -22,14 +21,6 @@ pip install -r requirements.txt
 ```
 
 Python 3.10 or later. The experiments ran with PyTorch 2.11 on an NVIDIA T4 GPU. A CIFAR-10 run takes about 4 minutes on that GPU.
-
-## Reproduce the tables and figures from the stored results
-
-```bash
-unzip results.zip            # creates results/paper/
-python tables.py results/paper
-python figures.py results/paper
-```
 
 ## Re-run experiments
 
