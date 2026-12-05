@@ -1,6 +1,6 @@
 # FedTRAP
 
-Code and results for the paper **"FedTRAP: Trust-weighted robust aggregation of prototypes against prototype poisoning in federated learning"** (A. K. Dwivedi, submitted to *Neurocomputing*).
+Code for the paper **"FedTRAP: Trust-weighted robust aggregation of prototypes against prototype poisoning in federated learning"** (A. K. Dwivedi).
 
 FedTRAP is a server-side aggregation rule for prototype-based federated learning (FedProto-style). It scores every uploaded class prototype by **class geometry**: does the client's displacement point towards another class (score *B*), and does the prototype keep a positive margin to its own class (score *M*)? Both are measured against two anchors: the round's unweighted geometric median and the previous global prototypes. The scores are turned into robust, sample-size-aware penalties, then into a trust score per client. Trust decides whose sample counts are honoured in a normalised weighted geometric median. Clients need no changes.
 
@@ -42,22 +42,6 @@ Datasets are downloaded automatically into `data/` (or into the folder given by 
 
 - CIFAR-10, CIFAR-100 and the CIFAR-10N labels come from torchvision and the CIFAR-N repository.
 - Fed-ISIC2019 comes from the Hugging Face dataset `flwrlabs/fed-isic2019`.
-
-Each run is written to `results/<run_id>.json`, where the run id contains a hash of the full configuration. Finished runs are skipped, so an interrupted job can simply be restarted.
-
-| Paper result | Groups |
-|---|---|
-| Table 3 and primary analysis (CIFAR-10, α = 0.5) | `main_c10`, `seeds`, `seeds_more_c10`, `primary10` |
-| Further defences (count dilemma) | `new_baselines` |
-| Held-out CIFAR-100 | `cifar100`, `trust_c100` |
-| Evasive adversaries, count cap, trust granularity | `new_attacks`, `fedtrap_clip`, `trust_variants` |
-| Extreme label skew (α = 0.1) | `main_c10`, `hetero_seeds` |
-| Malicious fraction | `eps_sweep` |
-| CIFAR-10N | `noisy_c10n`, `noisy_seeds` |
-| Fed-ISIC2019 | `isic`, `isic_seeds` |
-| Ablation and sensitivity | `ablation`, `sensitivity` |
-
-Some baseline runs in `results.zip` were produced before a version tag was added to the configuration. Re-running them gives the same accuracies under a different run id.
 
 ## Using the FedTRAP aggregator on its own
 
